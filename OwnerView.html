@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Owner View Page</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="script.js" defer></script>
+        <link rel="icon" href="/pics/Favicon.jpeg">
+    </head>
+    <body>
+        <h1>Owner View</h1>
+        <button type="button" id="logoutBtn">
+            Log Out
+        </button>
+        <a href="OwnerView.html"
+                class="account-icon"
+                title="My Account"
+                aria-label="My Account">
+
+            <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M5 21a7 7 0 0 1 14 0"></path>
+            </svg>
+
+            </a>
+        <main>
+
+            <!-- Owner View -->
+            <section id="owner-view">
+
+                
+
+                <h3>My Listed Textbooks</h3>
+
+                <div class="book-list" id="ownerBookList">
+
+                    
+
+                </div>
+
+                <h3>Incoming Requests</h3>
+
+                <div class="requests">
+
+                    <div class="request">
+                        <p>Student: Ahmad</p>
+                        <p>Book: Database Systems</p>
+                        <p>Status: <span class="status">Pending</span></p>
+                        <button id="acceptBtn">Accept</button>
+                        <button id="rejectBtn">Reject</button>
+                        
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Shopping Cart -->
+            <section id="cart">
+
+                <h2>My Cart</h2>
+
+                <div class="cart-items" id="cart-item">
+
+                    
+
+                </div>
+
+                <div class="cart-summary">
+
+                    <h3>Cart Summary</h3>
+
+                    <p>
+                        Number of Books:
+                        <span id="cartCount">0</span>
+                    </p>
+
+                    <p>
+                        Total Price:
+                        <span id="cartTotal">0 JD</span>
+                    </p>
+
+                    <button id="sendRequestBtn">Send Request</button>
+
+            </div>
+
+            </section>
+
+        </main>
+
+
+    </body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Bookdetails</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="script.js" defer></script>
+        <link rel="icon" href="/pics/Favicon.jpeg">
+    </head>
+    <body>
+        <h1>Book Details</h1>
+        <section id="Bookdetails">
+            <a href="OwnerView.html"
+                class="account-icon"
+                title="My Account"
+                aria-label="My Account">
+
+            <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M5 21a7 7 0 0 1 14 0"></path>
+            </svg>
+
+            </a>
+        
+
+        
+        <div class="details">
+
+        <h3>Textbook Details</h3>
+
+        <form>
+
+            <label for="book-title">Textbook Title:</label>
+            <input type="text" id="title"
+                name="book-title" readonly>
+
+            <br><br>
+
+            <label for="author">Author:</label>
+            <input type="text" id="author"
+                name="author" readonly>
+
+            <br><br>
+            
+                <label>Edition</label>
+                <input type="text" name="edition" id="edition" readonly>
+                <br><br>
+                <label>Course Name / Code</label>
+                <input type="text" name="course name/code" id="course" readonly>
+                <br><br>
+                <label>Price</label>
+                <input type="text" id="price" readonly>
+                
+
+            
+
+            
+
+            <br><br>
+
+            <label for="condition">Book Condition:</label>
+            <textarea id="condition" readonly>
+            </textarea>
+
+            <br><br>
+
+            <button type="button" id="Confirmtextbook" >Confirm Textbook</button>
+
+        </form>
+
+        </div>
+        
+    </body>
+</html>

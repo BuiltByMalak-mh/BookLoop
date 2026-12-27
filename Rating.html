@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Rating Page</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="script.js"></script>
+        <link rel="icon" href="/pics/Favicon.jpeg">
+    </head>
+    <body>
+        <!-- Rating and Reviews -->
+        <section id="ratings">
+            <a href="OwnerView.html"
+                class="account-icon"
+                title="My Account"
+                aria-label="My Account">
+
+            <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M5 21a7 7 0 0 1 14 0"></path>
+            </svg>
+
+            </a>
+        <h2>Ratings & Reviews</h2>
+
+        <!-- Submit a Rating -->
+        <div class="rating-form">
+
+            <h3>Rate Your Exchange Experience</h3>
+
+            <form id="ratingForm">
+
+                <label for="student-name">Your Name:</label>
+                <input type="text" id="student-name"
+                name="student-name" required>
+
+                <br><br>
+
+                <label for="rating">Your Rating:</label>
+                <select id="rating" name="rating" required>
+                    <option value="">Select Rating</option>
+                    <option value="5">★★★★★ - Excellent</option>
+                    <option value="4">★★★★ - Very Good</option>
+                    <option value="3">★★★ - Good</option>
+                    <option value="2">★★ - Fair</option>
+                    <option value="1">★ - Poor</option>
+                </select>
+
+                <br><br>
+
+                <label for="review">Write Your Review:</label>
+                <br>
+                <textarea id="review" name="review"
+                    rows="4"
+                    placeholder="Share your experience..."
+                    required></textarea>
+
+                <br><br>
+
+                <button type="submit">Submit Review</button>
+
+            </form>
+
+        </div>
+
+
+        <!-- Previous Reviews -->
+        <div class="reviews-list" id="dynamicReviews">
+
+            <h3>Student Reviews</h3>
+
+            <div class="review">
+                <h4>Ahmad</h4>
+                <p>Rating: ★★★★★</p>
+                <p>The textbook was in excellent condition.
+                The exchange was easy and smooth.</p>
+            </div>
+
+            <div class="review">
+                <h4>Sara</h4>
+                <p>Rating: ★★★★</p>
+                <p>Good experience! The owner was helpful
+                and the book was as described.</p>
+            </div>
+
+        </div>
+
+    </section>
+    </body>
+</html>

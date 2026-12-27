@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Request Page</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="script.js"></script>
+        <link rel="icon" href="/pics/Favicon.jpeg">
+    </head>
+    <body>
+        <h1>Request TextBooks</h1>
+        <a href="OwnerView.html"
+                class="account-icon"
+                title="My Account"
+                aria-label="My Account">
+
+            <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M5 21a7 7 0 0 1 14 0"></path>
+            </svg>
+
+            </a>
+        <fieldset>
+            <legend>Book Information</legend>
+            <form>
+                <label>Book Title</label>
+                <input type="text" name="bookinfo" required>
+                <label>Author</label>
+                <input type="text" name="Author" required>
+                <label>ISBN</label>
+                <input type="text" name="ISBN" placeholder="optional..">
+                <label>Edition</label>
+                <input type="text" name="edition">
+                <label>Course Name / Code</label>
+                <input type="text" name="course name/code" required>
+                <label>Faculty</label>
+                <input type="text" name="Faculty">
+            </form>
+            
+        </fieldset>
+        <fieldset>
+            <legend>Request Details</legend>
+            <form>
+                <label>Request Type:</label>
+                <input type="radio" name="RequestType" required>
+                <label>Looking to Buy</label>
+                <input type="radio" name="RequestType" required>
+                <label>Looking to Exchange</label>
+                <input type="radio" name="RequestType" required>
+                <label>Looking to Borrow</label>
+                <input type="radio" name="RequestType" required>
+                <label>Any Available Option</label>
+                <hr>
+                <label>Maximum Budget</label>
+                <input type="text" name="maxBudget"><br>
+                <label>Additional Notes</label>
+                <textarea>additional notes</textarea>
+            </form>
+        </fieldset>
+        <fieldset>
+            <legend>Student Contact Information</legend>
+            <form>
+            <label>Student Name</label>
+            <input type="text" name="studentName" required>
+            <label>University Email</label>
+            <input type="text" name="studentemail" required>
+            <label>Preferred Contact Method</label>
+            <input type="radio" name="Contacttype">
+            <label>Email</label>
+            <input type="radio" name="Contacttype">
+            <label>Phone / Whatsapp</label>
+            <input type="radio" name="Contacttype">
+            <label>Website Messages</label>
+            </form>
+        </fieldset>
+        <button type="submit">Submit Request</button>
+    </body>
+</html>

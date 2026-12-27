@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>HandOver and Return</title>
+        <script src="script.js"></script>
+        <link rel="stylesheet" href="style.css">
+        <link rel="icon" href="/pics/Favicon.jpeg">
+    </head>
+    <body>
+        <h1>HandOver and Return</h1>
+        <a href="OwnerView.html"
+                class="account-icon"
+                title="My Account"
+                aria-label="My Account">
+
+            <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M5 21a7 7 0 0 1 14 0"></path>
+            </svg>
+
+            </a>
+        <!-- Handover and Return -->
+        <section id="handover-return">
+
+        <h2>Handover & Return</h2>
+
+        <!-- Handover Details -->
+        <div class="handover">
+
+        <h3>Textbook Handover</h3>
+
+        <form>
+
+            <label for="book-title">Textbook Title:</label>
+            <input type="text" id="book-title"
+                name="book-title" required>
+
+            <br><br>
+
+            <label for="owner-name">Owner Name:</label>
+            <input type="text" id="owner-name"
+                name="owner-name" required>
+
+            <br><br>
+
+            <label for="student-name">Receiving Student:</label>
+            <input type="text" id="student-name"
+                name="student-name" required>
+
+            <br><br>
+
+            <label for="handover-date">Handover Date:</label>
+            <input type="date" id="handover-date"
+                name="handover-date" required>
+
+            <br><br>
+
+            <label for="handover-location">Meeting Location:</label>
+            <input type="text" id="handover-location"
+                name="handover-location"
+                placeholder="e.g. University Library">
+
+            <br><br>
+
+            <label for="book-condition">Book Condition:</label>
+            <select id="book-condition" name="book-condition">
+                <option value="">Select Condition</option>
+                <option value="excellent">Excellent</option>
+                <option value="very-good">Very Good</option>
+                <option value="good">Good</option>
+                <option value="acceptable">Acceptable</option>
+            </select>
+
+            <br><br>
+
+            <button type="submit">Confirm Handover</button>
+
+        </form>
+
+        </div>
+
+
+        <!-- Return Details -->
+        <div class="return">
+
+            <h3>Textbook Return</h3>
+
+            <form>
+
+                <label for="return-book">Textbook Title:</label>
+                <input type="text" id="return-book"
+                    name="return-book" required>
+
+                <br><br>
+
+                <label for="return-date">Expected Return Date:</label>
+                <input type="date" id="return-date"
+                    name="return-date" required>
+
+                <br><br>
+
+                <label for="return-condition">Returned Book Condition:</label>
+                <select id="return-condition" name="return-condition">
+                    <option value="">Select Condition</option>
+                    <option value="excellent">Excellent</option>
+                    <option value="very-good">Very Good</option>
+                    <option value="good">Good</option>
+                    <option value="damaged">Damaged</option>
+                </select>
+
+                <br><br>
+
+                <label for="return-notes">Additional Notes:</label>
+                <br>
+                <textarea id="return-notes" name="return-notes"
+                    rows="3"
+                    placeholder="Add any notes about the return..."></textarea>
+
+                <br><br>
+
+                <button type="submit">Confirm Return</button>
+
+            </form>
+
+        </div>
+
+
+        <!-- Exchange Status -->
+        <div class="exchange-status">
+
+            <h3>Exchange Status</h3>
+
+            <p>Database Systems</p>
+            <p>Status: Awaiting Handover</p>
+
+            <p>Programming Fundamentals</p>
+            <p>Status: Returned</p>
+
+        </div>
+
+        </section>
+    </body>
+</html>
