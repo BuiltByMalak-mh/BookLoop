@@ -612,6 +612,137 @@ function submitRequest(event) {
     form.reset();
 }
 
+// =====================================
+// HANDOVER AND RETURN
+// =====================================
+
+// Confirm Textbook Handover
+function confirmHandover(event) {
+
+    event.preventDefault();
+
+    let bookTitle = document.getElementById("book-title").value;
+    let ownerName = document.getElementById("owner-name").value;
+    let studentName = document.getElementById("student-name").value;
+    let handoverDate = document.getElementById("handover-date").value;
+    let location = document.getElementById("handover-location").value;
+    let condition = document.getElementById("book-condition").value;
+
+    if (!bookTitle || !ownerName || !studentName ||
+        !handoverDate || !location || !condition) {
+        alert("Please complete all handover details.");
+        return;
+    }
+
+    let exchanges = JSON.parse(localStorage.getItem("exchanges")) || [];
+
+    let exchange = {
+        id: Date.now(),
+        bookTitle: bookTitle,
+        ownerName: ownerName,
+        studentName: studentName,
+        handoverDate: handoverDate,
+        location: location,
+        bookCondition: condition,
+        handoverStatus: "Handed Over",
+        returnStatus: "Awaiting Return"
+    };
+
+    exchanges.push(exchange);
+
+    localStorage.setItem("exchanges", JSON.stringify(exchanges));
+
+    alert("Handover confirmed successfully!");
+
+    event.target.reset();
+
+    displayExchangeStatus();
+}
+
+
+// Confirm Textbook Return
+function confirmReturn(event) {
+
+    event.preventDefault();
+
+    let bookTitle = document.getElementById("return-book").value;
+    let returnDate = document.getElementById("return-date").value;
+    let condition = document.getElementById("return-condition").value;
+    let notes = document.getElementById("return-notes").value;
+
+    if (!bookTitle || !returnDate || !condition) {
+        alert("Please complete all required return details.");
+        return;
+    }
+
+    let exchanges = JSON.parse(localStorage.getItem("exchanges")) || [];
+
+    let exchange = exchanges.find(item =>
+        item.bookTitle.toLowerCase() === bookTitle.toLowerCase() &&
+        item.returnStatus === "Awaiting Return"
+    );
+
+    if (!exchange) {
+        alert("No pending handover found for this textbook.");
+        return;
+    }
+
+    exchange.returnDate = returnDate;
+    exchange.returnCondition = condition;
+    exchange.returnNotes = notes;
+    exchange.returnStatus = "Returned";
+    exchange.exchangeStatus = "Completed";
+
+    localStorage.setItem("exchanges", JSON.stringify(exchanges));
+
+    alert("Textbook return confirmed successfully!");
+
+    event.target.reset();
+
+    displayExchangeStatus();
+}
+
+
+// Display Exchange Status
+function displayExchangeStatus() {
+
+    let exchanges = JSON.parse(localStorage.getItem("exchanges")) || [];
+
+    let statusSection = document.querySelector(".exchange-status");
+
+    statusSection.innerHTML = "<h3>Exchange Status</h3>";
+
+    if (exchanges.length === 0) {
+        statusSection.innerHTML += "<p>No exchanges recorded yet.</p>";
+        return;
+    }
+
+    exchanges.forEach(exchange => {
+
+        let status = exchange.exchangeStatus ||
+            exchange.returnStatus ||
+            exchange.handoverStatus;
+
+        statusSection.innerHTML += `
+            <p><strong>${exchange.bookTitle}</strong></p>
+            <p>Owner: ${exchange.ownerName}</p>
+            <p>Receiving Student: ${exchange.studentName}</p>
+            <p>Status: ${status}</p>
+            <hr>
+        `;
+    });
+}
+
+
+// Load saved exchanges when the page opens
+document.addEventListener("DOMContentLoaded", function() {
+    displayExchangeStatus();
+
+    let forms = document.querySelectorAll("#handover-return form");
+
+    forms[0].addEventListener("submit", confirmHandover);
+    forms[1].addEventListener("submit", confirmReturn);
+});
 
 // ===================================
 // 7. OWNER - VIEW REQUESTS
