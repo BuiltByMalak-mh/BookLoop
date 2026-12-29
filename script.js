@@ -1053,3 +1053,52 @@ if (logoutButton) {
 }
 
 });
+document.addEventListener("DOMContentLoaded", function () {
+
+    let bookForm = document.getElementById("bookRequestForm");
+    let detailsForm = document.getElementById("requestDetailsForm");
+    let contactForm = document.getElementById("studentContactForm");
+    let submitButton = document.querySelector('button[type="submit"]');
+
+    submitButton.addEventListener("click", function (event) {
+
+        event.preventDefault();
+
+        // Collect information from all three forms
+        let request = {
+            bookInformation: Object.fromEntries(
+                new FormData(bookForm).entries()
+            ),
+
+            requestDetails: Object.fromEntries(
+                new FormData(detailsForm).entries()
+            ),
+
+            contactInformation: Object.fromEntries(
+                new FormData(contactForm).entries()
+            )
+        };
+
+        // Get existing requests
+        let requests = JSON.parse(
+            localStorage.getItem("textbookRequests")
+        ) || [];
+
+        // Store the new request
+        requests.push(request);
+
+        localStorage.setItem(
+            "textbookRequests",
+            JSON.stringify(requests)
+        );
+
+        alert("Your textbook request has been stored successfully!");
+
+        // Clear all three forms
+        bookForm.reset();
+        detailsForm.reset();
+        contactForm.reset();
+
+    });
+
+});
