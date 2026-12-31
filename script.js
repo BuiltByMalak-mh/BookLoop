@@ -933,7 +933,7 @@ function handleSignup(event) {
         return;
     }
     localStorage.setItem("userEmail",email);
-    localStorage.setItem("userPasword",password);
+    localStorage.setItem("userPassword",password);
     alert("Account Created Successfully");
     window.location.href="Home.html";
 }
